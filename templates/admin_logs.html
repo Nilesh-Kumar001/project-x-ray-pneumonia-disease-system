@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Login Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span>✚</span> MedVision AI - Admin</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="active" style="color: #ff9900; font-weight: bold;">📊 Admin Panel</a>
+            <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">Logout ({{ session.get('user', 'admin') }})</a>
+        </div>
+    </nav>
+
+    <main style="padding: 40px; max-width: 1000px; margin: auto;">
+        <h2>🔐 Admin Dashboard - User Login History</h2>
+        <p style="color: #666; margin-bottom: 20px;">Here you can track all user login and logout activities.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Login Time</th>
+                        <th>Logout Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if logs %}
+                        {% for log in logs %}
+                        <tr>
+                            <td>{{ log.id }}</td>
+                            <td><strong>{{ log.username }}</strong></td>
+                            <td>{{ log.login_time }}</td>
+                            <td>{{ log.logout_time if log.logout_time else 'Still Active' }}</td>
+                            <td>
+                                {% if log.status == 'Active' %}
+                                    <span class="status-badge success">Active</span>
+                                {% else %}
+                                    <span class="status-badge warning">Logged Out</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px;">No login logs found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | MedVision AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>✚</span>
+            MedVision AI
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                X-Ray Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a href="{{ url_for('about') }}" class="active">
+                About
+            </a>
+
+            <a href="{{ url_for('help_page') }}">
+                Help
+            </a>
+
+            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
+            {% if session.get('user') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">
+                    📊 Admin Panel
+                </a>
+            {% endif %}
+
+            {% if session.get('user') %}
+                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
+                    Logout ({{ session['user'] }})
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
+                    Login
+                </a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= ABOUT PAGE ================= -->
+
+    <main class="about-page">
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="about-hero">
+
+            <span>ABOUT MEDVISION AI</span>
+
+            <h1>
+                Intelligent X-Ray Analysis
+                <br>
+                <span>Powered by AI</span>
+            </h1>
+
+            <p>
+                MedVision AI is an educational and research prototype
+                designed to demonstrate how Artificial Intelligence
+                can assist in analyzing medical X-ray images.
+            </p>
+
+        </section>
+
+
+        <!-- ================= MISSION ================= -->
+
+        <section class="about-section">
+
+            <div class="about-content">
+
+                <span>OUR MISSION</span>
+
+                <h2>
+                    Making AI-based X-Ray Analysis Accessible
+                </h2>
+
+                <p>
+                    The goal of MedVision AI is to provide a simple
+                    platform where users can upload an X-ray image
+                    and receive an AI-generated prediction.
+                </p>
+
+                <p>
+                    The project demonstrates the use of Machine
+                    Learning, Deep Learning, Image Processing and
+                    Web Technologies in a single healthcare-focused
+                    application.
+                </p>
+
+            </div>
+
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Powered
+                </h3>
+
+                <p>
+                    Deep learning models analyze X-ray image patterns.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI MODELS ================= -->
+
+        <section class="about-models">
+
+            <div class="about-section-title">
+
+                <span>AI MODELS</span>
+
+                <h2>
+                    What MedVision AI Analyzes
+                </h2>
+
+            </div>
+
+
+            <div class="model-grid">
+
+
+                <!-- Pneumonia -->
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        🫁
+                    </div>
+
+                    <h3>
+                        Pneumonia Detection
+                    </h3>
+
+                    <p>
+                        Chest X-ray analysis for patterns that may
+                        be associated with pneumonia.
+                    </p>
+
+                    <span class="tag">
+                        Chest X-Ray
+                    </span>
+
+                </div>
+
+
+                <!-- TB -->
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        🫁
+                    </div>
+
+                    <h3>
+                        TB Screening
+                    </h3>
+
+                    <p>
+                        AI-based analysis of chest X-rays for
+                        tuberculosis-related patterns.
+                    </p>
+
+                    <span class="tag">
+                        Chest X-Ray
+                    </span>
+
+                </div>
+
+
+                <!-- Bone -->
+
+                <div class="model-card">
+
+                    <div class="model-icon">
+                        🦴
+                    </div>
+
+                    <h3>
+                        Bone Abnormality
+                    </h3>
+
+                    <p>
+                        Analysis of musculoskeletal X-rays for
+                        abnormal findings.
+                    </p>
+
+                    <span class="tag">
+                        Bone X-Ray
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TECHNOLOGY ================= -->
+
+        <section class="technology-section">
+
+            <div class="about-section-title">
+
+                <span>TECHNOLOGY</span>
+
+                <h2>
+                    Built With Modern Technologies
+                </h2>
+
+            </div>
+
+
+            <div class="technology-grid">
+
+
+                <div class="technology-card">
+
+                    <strong>
+                        Python
+                    </strong>
+
+                    <span>
+                        AI &amp; Backend
+                    </span>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <strong>
+                        TensorFlow
+                    </strong>
+
+                    <span>
+                        Deep Learning
+                    </span>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <strong>
+                        Flask
+                    </strong>
+
+                    <span>
+                        Web Backend
+                    </span>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <strong>
+                        HTML / CSS / JS
+                    </strong>
+
+                    <span>
+                        Frontend
+                    </span>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <strong>
+                        MySQL / SQLite
+                    </strong>
+
+                    <span>
+                        Database
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROJECT TEAM ================= -->
+
+        <section class="team-section">
+
+            <div class="about-section-title">
+
+                <span>PROJECT TEAM</span>
+
+                <h2>
+                    Developed By
+                </h2>
+
+                <p>
+                    MedVision AI is developed as an educational
+                    and research project.
+                </p>
+
+            </div>
+
+
+            <div class="team-grid">
+
+                <div class="team-card">
+                    <div class="team-icon">👨‍💻</div>
+                    <h3>Nilesh Kumar</h3>
+                    <span>Developer</span>
+                </div>
+
+
+                <div class="team-card">
+                    <div class="team-icon">👨‍💻</div>
+                    <h3>Ujjwal Yadav</h3>
+                    <span>Developer</span>
+                </div>
+
+
+                <div class="team-card">
+                    <div class="team-icon">👨‍💻</div>
+                    <h3>Shiwanshu Rathore</h3>
+                    <span>Developer</span>
+                </div>
+
+
+                <div class="team-card">
+                    <div class="team-icon">👨‍💻</div>
+                    <h3>Utkarsh Rathore</h3>
+                    <span>Developer</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MEDICAL DISCLAIMER ================= -->
+
+        <section class="about-disclaimer">
+
+            <h3>
+                ⚠️ Important Medical Disclaimer
+            </h3>
+
+            <p>
+                MedVision AI is an educational and research prototype.
+                It is not a medical device and its predictions should
+                not be used as a substitute for professional medical
+                diagnosis or treatment.
+            </p>
+
+            <p>
+                AI predictions may contain errors. Always consult a
+                qualified healthcare professional for medical advice,
+                diagnosis and treatment.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            ⚠️ MedVision AI is an educational and research prototype.
+            AI predictions should not be considered a medical diagnosis.
+        </p>
+
+        <p class="copyright">
+            © 2026 MedVision AI. All Rights Reserved.
+        </p>
+
+        <p class="copyright">
+
+            Developed by
+
+            <strong>Nilesh Kumar</strong>,
+
+            <strong>Ujjwal Yadav</strong>,
+
+            <strong>Shiwanshu Rathore</strong>
+
+            &amp;
+
+            <strong>Utkarsh Rathore</strong>
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

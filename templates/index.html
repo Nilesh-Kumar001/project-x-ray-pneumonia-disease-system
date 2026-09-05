@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MedVision AI | X-Ray Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-inner">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span>✚</span>
+            MedVision AI
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}" class="active">
+                Home
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                X-Ray Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                About
+            </a>
+
+            <a href="{{ url_for('help_page') }}">
+                Help
+            </a>
+
+            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
+            {% if session.get('user') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">
+                    📊 Admin Panel
+                </a>
+            {% endif %}
+
+            {% if session.get('user') %}
+                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
+                    Logout ({{ session['user'] }})
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
+                    Login
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🩻 AI-Powered X-Ray Analysis
+        </div>
+
+        <h1>
+            Intelligent X-Ray
+            <span>Disease Detection</span>
+        </h1>
+
+        <p class="hero-description">
+            Upload a human X-ray image and let our AI-powered
+            system analyze it for patterns associated with
+            common abnormalities.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('upload') }}"
+               class="btn-primary">
+                📤 Upload X-Ray
+                <span>→</span>
+            </a>
+
+            <a href="#doctors"
+               class="btn-secondary">
+                👨‍⚕️ Find a Doctor
+            </a>
+
+        </div>
+
+        <div class="hero-note">
+            ⚠️ Educational & research prototype —
+            not a medical diagnosis.
+        </div>
+
+    </div>
+
+
+    <!-- X-RAY CARD -->
+
+    <div class="hero-xray-card">
+
+        <div class="xray-image-wrapper">
+
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Chest_Xray_PA_3-8-2010.png"
+                alt="Chest X-Ray"
+                class="hero-xray-image">
+
+            <div class="scan-line"></div>
+
+            <div class="scan-label">
+                AI SCAN
+            </div>
+
+        </div>
+
+        <div class="scanner-info">
+
+            <div>
+                <strong>AI X-Ray Scanner</strong>
+                <span>Chest X-Ray Analysis</span>
+            </div>
+
+            <div class="system-status">
+                <span></span>
+                System Ready
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TRUST / FEATURES
+===================================================== -->
+
+<section class="features-section">
+
+    <div class="feature-box">
+
+        <div class="feature-icon">
+            🧠
+        </div>
+
+        <div>
+            <strong>AI Analysis</strong>
+            <p>Deep learning based image analysis</p>
+        </div>
+
+    </div>
+
+
+    <div class="feature-box">
+
+        <div class="feature-icon">
+            ⚡
+        </div>
+
+        <div>
+            <strong>Fast Results</strong>
+            <p>Prediction generated within seconds</p>
+        </div>
+
+    </div>
+
+
+    <div class="feature-box">
+
+        <div class="feature-icon">
+            🔒
+        </div>
+
+        <div>
+            <strong>Research Prototype</strong>
+            <p>Designed for educational purposes</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DISEASE MODELS
+===================================================== -->
+
+<section class="diseases">
+
+    <div class="section-title">
+
+        <span>OUR AI MODELS</span>
+
+        <h2>
+            What can MedVision AI analyze?
+        </h2>
+
+        <p>
+            Select an X-ray type and upload an image
+            for AI-assisted analysis.
+        </p>
+
+    </div>
+
+
+    <div class="disease-container">
+
+        <!-- Pneumonia -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🫁
+            </div>
+
+            <h3>
+                Pneumonia
+            </h3>
+
+            <p>
+                Chest X-ray analysis for patterns that
+                may be associated with pneumonia.
+            </p>
+
+            <span class="tag">
+                Chest X-Ray
+            </span>
+
+            <a href="{{ url_for('upload') }}"
+               class="card-link">
+                Analyze →
+            </a>
+
+        </div>
+
+
+        <!-- TB -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🫁
+            </div>
+
+            <h3>
+                Tuberculosis
+            </h3>
+
+            <p>
+                AI-based screening of chest X-rays for
+                tuberculosis-related patterns.
+            </p>
+
+            <span class="tag">
+                Chest X-Ray
+            </span>
+
+            <a href="{{ url_for('upload') }}"
+               class="card-link">
+                Analyze →
+            </a>
+
+        </div>
+
+
+        <!-- Bone -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🦴
+            </div>
+
+            <h3>
+                Bone Abnormality
+            </h3>
+
+            <p>
+                Analysis of musculoskeletal X-rays for
+                potentially abnormal findings.
+            </p>
+
+            <span class="tag">
+                Bone X-Ray
+            </span>
+
+            <a href="{{ url_for('upload') }}"
+               class="card-link">
+                Analyze →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="how-it-works">
+
+    <div class="section-title">
+
+        <span>SIMPLE PROCESS</span>
+
+        <h2>
+            How MedVision AI works
+        </h2>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <div class="step-icon">
+                📤
+            </div>
+
+            <h3>
+                Upload X-Ray
+            </h3>
+
+            <p>
+                Select a clear X-ray image from your
+                computer.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <div class="step-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Analysis
+            </h3>
+
+            <p>
+                The trained AI model processes the
+                uploaded X-ray.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <div class="step-icon">
+                📊
+            </div>
+
+            <h3>
+                View Result
+            </h3>
+
+            <p>
+                View the prediction and confidence
+                score generated by the system.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DOCTOR SECTION
+===================================================== -->
+
+<section class="doctor-section" id="doctors">
+
+    <div class="section-title">
+
+        <span>MEDICAL SUPPORT</span>
+
+        <h2>
+            Consult a Qualified Doctor
+        </h2>
+
+        <p>
+            If an X-ray result requires medical attention,
+            consult a qualified healthcare professional.
+        </p>
+
+    </div>
+
+
+    <div class="doctor-grid">
+
+
+        <!-- =================================================
+             DOCTOR 1
+        ================================================== -->
+
+        <div class="doctor-card">
+
+            <div class="doctor-photo doctor-photo-1">
+                👨‍⚕️
+            </div>
+
+            <div class="doctor-info">
+
+                <span class="doctor-badge">
+                    Pulmonology
+                </span>
+
+                <h3>
+                    Dr. M. S. Kanwar
+                </h3>
+
+                <p class="doctor-speciality">
+                    Respiratory Medicine Specialist
+                </p>
+
+                <div class="doctor-detail">
+                    📍 Indraprastha Apollo Hospitals,
+                    Delhi
+                </div>
+
+                <div class="doctor-detail">
+                    🏆 47+ Years Experience
+                </div>
+
+                <div class="doctor-detail">
+                    🫁 Pneumonia & Chest Diseases
+                </div>
+
+                <div class="doctor-actions">
+
+                    <a
+                        href="https://www.apollohospitals.com/doctors/respiratory-medicine-specialist/delhi/dr-m-s-kanwar"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="doctor-profile-btn">
+                        View Profile
+                    </a>
+
+                    <a
+                        href="tel:08069049768"
+                        class="doctor-call-btn">
+                        📞 Call
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DOCTOR 2
+        ================================================== -->
+
+        <div class="doctor-card">
+
+            <div class="doctor-photo doctor-photo-2">
+                👨‍⚕️
+            </div>
+
+            <div class="doctor-info">
+
+                <span class="doctor-badge">
+                    Pulmonology
+                </span>
+
+                <h3>
+                    Dr. Ashish Shukla
+                </h3>
+
+                <p class="doctor-speciality">
+                    Respiratory & Sleep Medicine
+                </p>
+
+                <div class="doctor-detail">
+                    📍 Medanta Hospital,
+                    Lucknow
+                </div>
+
+                <div class="doctor-detail">
+                    ⭐ Senior Consultant
+                </div>
+
+                <div class="doctor-detail">
+                    🫁 Pulmonary Critical Care
+                </div>
+
+                <div class="doctor-actions">
+
+                    <a
+                        href="https://www.medanta.org/doctor-listing/pulmonology-doctors-in-lucknow"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="doctor-profile-btn">
+                        View Profile
+                    </a>
+
+                    <a
+                        href="https://www.medanta.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="doctor-call-btn">
+                        📅 Appointment
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DOCTOR 3
+        ================================================== -->
+
+        <div class="doctor-card">
+
+            <div class="doctor-photo doctor-photo-3">
+                👨‍⚕️
+            </div>
+
+            <div class="doctor-info">
+
+                <span class="doctor-badge">
+                    Pulmonology
+                </span>
+
+                <h3>
+                    Dr. Manoj Kumar Goel
+                </h3>
+
+                <p class="doctor-speciality">
+                    Pulmonology & Sleep Medicine
+                </p>
+
+                <div class="doctor-detail">
+                    📍 Fortis Memorial Research
+                    Institute, Gurgaon
+                </div>
+
+                <div class="doctor-detail">
+                    🏆 32 Years Experience
+                </div>
+
+                <div class="doctor-detail">
+                    🫁 Pulmonary & Critical Care
+                </div>
+
+                <div class="doctor-actions">
+
+                    <a
+                        href="https://www.fortishealthcare.com/doctors/speciality/pulmonology-40"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="doctor-profile-btn">
+                        View Profile
+                    </a>
+
+                    <a
+                        href="https://www.fortishealthcare.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="doctor-call-btn">
+                        📅 Appointment
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Emergency / Helpline -->
+
+    <div class="medical-help">
+
+        <div>
+
+            <span>
+                📞 HOSPITAL HELPLINE
+            </span>
+
+            <h3>
+                Need professional medical help?
+            </h3>
+
+            <p>
+                Use the official hospital appointment
+                and patient-support services.
+            </p>
+
+        </div>
+
+        <a
+            href="tel:18605001066"
+            class="helpline-btn">
+            📞 1860-500-1066
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <span>
+            START YOUR ANALYSIS
+        </span>
+
+        <h2>
+            Ready to Analyze an X-Ray?
+        </h2>
+
+        <p>
+            Upload an X-ray image and let MedVision AI
+            generate an AI-assisted prediction.
+        </p>
+
+        <a
+            href="{{ url_for('upload') }}"
+            class="btn-primary">
+            📤 Upload X-Ray →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                <span>✚</span>
+                MedVision AI
+            </div>
+
+            <p>
+                AI-Based Human X-Ray Analysis
+                Research Prototype
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                X-Ray Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                About
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-disclaimer">
+
+        ⚠️ MedVision AI is an educational and research
+        prototype. AI predictions should not be considered
+        a medical diagnosis. Always consult a qualified
+        healthcare professional.
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 MedVision AI. All Rights Reserved.
+
+        <br>
+
+        Developed by
+        <strong>Nilesh Kumar</strong>,
+        <strong>Ujjwal Yadav</strong>,
+        <strong>Shiwanshu Rathore</strong>
+        &amp;
+        <strong>Utkarsh Rathore</strong>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

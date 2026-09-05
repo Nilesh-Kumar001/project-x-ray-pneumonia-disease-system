@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>History | MedVision AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>✚</span> MedVision AI
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                X-Ray Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="active">
+                History
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                About
+            </a>
+
+            <a href="{{ url_for('help_page') }}">
+                Help
+            </a>
+
+            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
+            {% if session.get('user') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">
+                    📊 Admin Panel
+                </a>
+            {% endif %}
+
+            {% if session.get('user') %}
+                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
+                    Logout ({{ session['user'] }})
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
+                    Login
+                </a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HISTORY PAGE ================= -->
+
+    <main class="history-page">
+
+        <div class="history-heading">
+
+            <span>ANALYSIS HISTORY</span>
+
+            <h1>Prediction History</h1>
+
+            <p>
+                View your previous X-ray analysis results.
+            </p>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="history-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div>
+                    <span>Total Scans</span>
+
+                    <strong>
+                        {{ total_scans|default(0) }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🫁
+                </div>
+
+                <div>
+                    <span>Chest X-Rays</span>
+
+                    <strong>
+                        {{ chest_xrays|default(0) }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🦴
+                </div>
+
+                <div>
+                    <span>Bone X-Rays</span>
+
+                    <strong>
+                        {{ bone_xrays|default(0) }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= HISTORY CARD ================= -->
+
+        <div class="history-card">
+
+            <div class="history-card-header">
+
+                <div>
+
+                    <h2>
+                        Recent Analysis
+                    </h2>
+
+                    <p>
+                        Your recent AI predictions
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('upload') }}"
+                   class="btn-primary">
+
+                    + New Analysis
+
+                </a>
+
+            </div>
+
+
+            <!-- ================= TABLE ================= -->
+
+            <div class="table-container">
+
+                {% if records %}
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date & Time
+                            </th>
+
+                            <th>
+                                X-Ray Type
+                            </th>
+
+                            <th>
+                                Prediction
+                            </th>
+
+                            <th>
+                                Confidence
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in records %}
+
+                        <tr>
+
+                            <!-- DATE -->
+
+                            <td>
+                                {{ item.created_at|default("N/A") }}
+                            </td>
+
+
+                            <!-- X-RAY TYPE -->
+
+                            <td>
+
+                                <span class="table-type">
+
+                                    {% if item.xray_type == "bone" %}
+
+                                        🦴 Bone X-Ray
+
+                                    {% elif item.xray_type == "tb" %}
+
+                                        🫁 TB / Chest X-Ray
+
+                                    {% else %}
+
+                                        🫁 Chest X-Ray
+
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- PREDICTION -->
+
+                            <td>
+
+                                {% if item.prediction == "PNEUMONIA" %}
+
+                                    <strong class="danger-text">
+                                        Pneumonia
+                                    </strong>
+
+                                {% elif item.prediction == "NORMAL" %}
+
+                                    <strong class="success-text">
+                                        Normal
+                                    </strong>
+
+                                {% else %}
+
+                                    <strong>
+                                        {{ item.prediction|default("Unknown") }}
+                                    </strong>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- CONFIDENCE -->
+
+                            <td>
+                                {{ item.confidence|default(0) }}%
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if item.prediction == "NORMAL" %}
+
+                                    <span class="status-badge success">
+                                        Normal
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge warning">
+                                        Review
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <a href="{{ url_for('history_result', record_id=item.id) }}"
+                                   class="view-btn">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+                {% else %}
+
+                <!-- EMPTY HISTORY -->
+
+                <div class="empty-history">
+
+                    <div class="empty-history-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        No Analysis History
+                    </h3>
+
+                    <p>
+                        You haven't analyzed any X-ray images yet.
+                    </p>
+
+                    <a href="{{ url_for('upload') }}"
+                       class="btn-primary">
+
+                        Upload X-Ray
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= DISCLAIMER ================= -->
+
+        <div class="history-disclaimer">
+
+            ⚠️ MedVision AI is an educational and research
+            prototype. Previous predictions are provided for
+            demonstration purposes and should not be considered
+            a medical diagnosis.
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            ⚠️ MedVision AI is an educational and research prototype.
+            AI predictions should not be considered a medical diagnosis.
+        </p>
+
+        <p class="copyright">
+
+            © 2026 MedVision AI. All Rights Reserved.
+
+        </p>
+
+        <p class="copyright">
+
+            Developed by
+
+            <strong>Nilesh Kumar</strong>,
+
+            <strong>Ujjwal Yadav</strong>,
+
+            <strong>Shiwanshu Rathore</strong>
+
+            &amp;
+
+            <strong>Utkarsh Rathore</strong>
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

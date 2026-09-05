@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | MedVision AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span>✚</span> MedVision AI</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('help_page') }}" class="active">Help</a>
+
+            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
+            {% if session.get('user') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">📊 Admin Panel</a>
+            {% endif %}
+
+            {% if session.get('user') %}
+                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
+                    Logout ({{ session['user'] }})
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
+                    Login
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main style="padding: 40px; max-width: 800px; margin: auto;">
+        <h1>Help & Support Center</h1>
+        <p style="color: #666; margin-bottom: 30px;">Find answers to common questions about using MedVision AI.</p>
+
+        <h3>1. How to upload an X-ray?</h3>
+        <p>Go to the <b>X-Ray Analysis</b> page, select the type of scan (Pneumonia, TB, or Bone), upload a clear JPG/PNG image, and click Analyze.</p>
+
+        <h3 style="margin-top: 20px;">2. What does "UNCERTAIN" mean?</h3>
+        <p>If the primary CNN model's confidence falls in a borderline range (35%-65%), it marks the result as uncertain and relies heavily on Gemini AI for secondary evaluation.</p>
+
+        <h3 style="margin-top: 20px;">3. Contact Developers & Support</h3>
+        <p>For technical issues or academic queries, you can reach out to project developers: Nilesh Kumar, Ujjwal Yadav, Shiwanshu Rathore, or Utkarsh Rathore.</p>
+        <p style="margin-top: 10px;">
+            📧 Official Support Email: 
+            <a href="mailto:savitaji956913@gmail.com" style="color: #0066cc; font-weight: bold; text-decoration: none;">
+                savitaji956913@gmail.com
+            </a>
+        </p>
+    </main>
+</body>
+</html>
