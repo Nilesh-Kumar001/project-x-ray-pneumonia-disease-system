@@ -2,91 +2,87 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Upload X-Ray | MedVision AI</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload X-Ray | Analysis of X-Ray Images to Classify Pneumonia in Children</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-
 <body>
-
 
 <!-- =====================================================
     NAVBAR
 ===================================================== -->
 
 <nav class="navbar">
+    <div class="nav-inner">
+        <a href="{{ url_for('home') }}" class="logo" style="font-size: 0.9rem; line-height: 1.2; max-width: 240px;">
+            <span>✚</span>
+            Analysis of X-Ray Images to Classify Pneumonia in Children
+        </a>
 
-    <div class="logo">
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
 
-        <span>✚</span>
+            <a href="{{ url_for('upload') }}" class="active">
+                X-Ray Analysis
+            </a>
 
-        MedVision AI
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
 
+            <a href="{{ url_for('about') }}">
+                About
+            </a>
+
+            <a href="{{ url_for('help_page') }}">
+                Help
+            </a>
+
+            <!-- TOP-DOWN ACCOUNT MENU -->
+            <div class="account-dropdown" style="position: relative; display: inline-block;">
+                <button type="button"
+                        onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block') ? 'none' : 'block';"
+                        style="background: #0066cc; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    🔐 Login ▾
+                </button>
+
+                <div style="display: none; position: absolute; right: 0; top: 115%; background: #ffffff; min-width: 210px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; z-index: 999; overflow: hidden;">
+                    <a href="{{ url_for('login') }}"
+                       style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🔐 Login
+                    </a>
+
+                    <a href="{{ url_for('change_password') }}"
+                       style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🔑 Change Password
+                    </a>
+
+                    <!-- Admin Dashboard: Sirf 'admin' logged-in hone par dropdown ke andar dikhega -->
+                    {% if session.get('user') == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}"
+                           style="display: block; padding: 10px 14px; color: #d97706; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            📊 Admin Dashboard
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ url_for('logout') }}"
+                       style="display: block; padding: 10px 14px; color: #dc2626; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🚪 Logout
+                    </a>
+
+                    <a href="{{ url_for('home') }}"
+                       style="display: block; padding: 10px 14px; color: #0066cc; font-weight: 600; text-decoration: none; font-size: 0.92rem;">
+                        🏠 Home
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-
-
-    <div class="nav-links">
-
-        <a href="{{ url_for('home') }}">
-            Home
-        </a>
-
-
-        <a href="{{ url_for('upload') }}"
-           class="active">
-
-            X-Ray Analysis
-
-        </a>
-
-
-        <a href="{{ url_for('history') }}">
-
-            History
-
-        </a>
-
-
-        <a href="{{ url_for('about') }}">
-
-            About
-
-        </a>
-
-        <a href="{{ url_for('help_page') }}">
-            Help
-        </a>
-
-        <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
-        {% if session.get('user') == 'admin' %}
-            <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">
-                📊 Admin Panel
-            </a>
-        {% endif %}
-
-        {% if session.get('user') %}
-            <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
-                Logout ({{ session['user'] }})
-            </a>
-        {% else %}
-            <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
-                Login
-            </a>
-        {% endif %}
-
-    </div>
-
 </nav>
-
 
 
 <!-- =====================================================
@@ -95,378 +91,200 @@
 
 <main class="upload-page">
 
-
     <!-- Heading -->
-
     <div class="upload-heading">
-
         <span>
-            AI X-RAY ANALYSIS
+            AI PEDIATRIC X-RAY ANALYSIS
         </span>
-
 
         <h1>
             Upload Your X-Ray
         </h1>
 
-
         <p>
-
-            Upload a clear X-ray image and select
-            the type of X-ray you want to analyze.
-
+            Upload a clear pediatric chest X-ray image to classify
+            Pneumonia using our AI-powered system.
         </p>
-
     </div>
-
-
 
     <!-- =================================================
          FORM
     ================================================ -->
 
     <form
-
         id="xrayForm"
-
         action="{{ url_for('predict') }}"
-
         method="POST"
-
         enctype="multipart/form-data"
-
         class="upload-card">
 
+        <!-- Default X-Ray Type (Hidden) -->
+        <input type="hidden" name="xrayType" value="pneumonia">
 
         <!-- Upload Icon -->
-
         <div class="upload-icon">
-
             📤
-
         </div>
 
-
-
         <h2>
-
             Upload X-Ray Image
-
         </h2>
 
-
-
         <p class="upload-text">
-
-            Choose an X-ray image from your computer
+            Choose a pediatric chest X-ray image from your computer
             for AI analysis.
-
         </p>
-
-
 
         <!-- =================================================
              FILE BUTTON
         ================================================ -->
 
         <label
-
             for="xrayFile"
-
             class="choose-file">
-
             Choose X-Ray
-
         </label>
 
-
-
         <input
-
             type="file"
-
             id="xrayFile"
-
             name="xray"
-
             accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-
             hidden
-
             required>
 
-
-
         <p class="file-info">
-
             Supported formats: JPG, JPEG, PNG
-
             <br>
-
             Maximum size: 10 MB
-
         </p>
-
-
 
         <!-- =================================================
              PREVIEW
         ================================================ -->
 
         <div
-
             id="previewBox"
-
             class="preview-box"
-
             style="display:none;">
-
-
             <img
-
                 id="previewImage"
-
                 src=""
-
                 alt="X-Ray Preview">
-
         </div>
-
-
-
-        <!-- =================================================
-             X-RAY TYPE
-        ================================================ -->
-
-        <div class="type-section">
-
-
-            <h3>
-
-                Select X-Ray Type
-
-            </h3>
-
-
-
-            <div class="type-options">
-
-
-
-                <!-- =================================================
-                     PNEUMONIA
-                ================================================ -->
-
-                <label class="type-card">
-
-
-                    <input
-
-                        type="radio"
-
-                        name="xrayType"
-
-                        value="pneumonia"
-
-                        required>
-
-
-
-                    <div class="type-content">
-
-
-                        <span class="type-icon">
-
-                            🫁
-
-                        </span>
-
-
-                        <strong>
-
-                            Pneumonia
-
-                        </strong>
-
-
-                        <small>
-
-                            Chest X-Ray
-
-                        </small>
-
-
-                    </div>
-
-
-                </label>
-
-
-
-                <!-- =================================================
-                     TB
-                ================================================ -->
-
-                <label class="type-card">
-
-
-                    <input
-
-                        type="radio"
-
-                        name="xrayType"
-
-                        value="tb">
-
-
-
-                    <div class="type-content">
-
-
-                        <span class="type-icon">
-
-                            🫁
-
-                        </span>
-
-
-                        <strong>
-
-                            Tuberculosis
-
-                        </strong>
-
-
-                        <small>
-
-                            Chest X-Ray
-
-                        </small>
-
-
-                    </div>
-
-
-                </label>
-
-
-
-                <!-- =================================================
-                     BONE
-                ================================================ -->
-
-                <label class="type-card">
-
-
-                    <input
-
-                        type="radio"
-
-                        name="xrayType"
-
-                        value="bone">
-
-
-
-                    <div class="type-content">
-
-
-                        <span class="type-icon">
-
-                            🦴
-
-                        </span>
-
-
-                        <strong>
-
-                            Bone Abnormality
-
-                        </strong>
-
-
-                        <small>
-
-                            Bone X-Ray
-
-                        </small>
-
-
-                    </div>
-
-
-                </label>
-
-
-            </div>
-
-        </div>
-
-
 
         <!-- =================================================
              ANALYZE BUTTON
         ================================================ -->
 
         <button
-
             type="submit"
-
             id="analyzeBtn"
-
-            class="analyze-btn">
-
-
+            class="analyze-btn"
+            style="margin-top: 20px;">
             🔍 Analyze X-Ray
-
-
         </button>
 
-
-
         <!-- Security -->
-
         <p class="security-text">
-
             🔒 Your X-ray is used for AI analysis.
-
         </p>
 
-
     </form>
-
-
 
     <!-- =================================================
         DISCLAIMER
     ================================================ -->
 
     <div class="upload-disclaimer">
-
-
         <strong>
-
             ⚠️ Important:
-
         </strong>
 
-
         <p>
-
-            MedVision AI is an educational and research
+            Analysis of X-Ray Images to Classify Pneumonia in Children is an educational and research
             prototype. AI-generated results are not a
             medical diagnosis and should not be used to
             make medical decisions. Please consult a
             qualified medical professional.
-
         </p>
+    </div>
 
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                <span>✚</span>
+                Analysis of X-Ray Images to Classify Pneumonia in Children
+            </div>
+
+            <p>
+                AI-Based Pediatric X-Ray Analysis
+                Research Prototype
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('upload') }}">
+                X-Ray Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                About
+            </a>
+
+        </div>
 
     </div>
 
 
-</main>
+    <div class="footer-disclaimer">
 
+        ⚠️ Analysis of X-Ray Images to Classify Pneumonia in Children is an educational and research
+        prototype. AI predictions should not be considered
+        a medical diagnosis. Always consult a qualified
+        healthcare professional.
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Analysis of X-Ray Images to Classify Pneumonia in Children. All Rights Reserved.
+
+        <br>
+
+        Developed by
+        <strong>Nilesh Kumar</strong>,
+        <strong>Ujjwal Yadav</strong>,
+        <strong>Shiwanshu Rathore</strong>
+        &amp;
+        <strong>Utkarsh Rathore</strong>
+
+    </div>
+
+</footer>
 
 
 <!-- =====================================================
@@ -474,214 +292,55 @@
 ===================================================== -->
 
 <script>
-
-
-const xrayFile =
-    document.getElementById("xrayFile");
-
-
-const previewBox =
-    document.getElementById("previewBox");
-
-
-const previewImage =
-    document.getElementById("previewImage");
-
-
-const xrayForm =
-    document.getElementById("xrayForm");
-
-
-const analyzeBtn =
-    document.getElementById("analyzeBtn");
-
-
-
-/* =====================================================
-    IMAGE PREVIEW
-===================================================== */
-
-xrayFile.addEventListener(
-    "change",
-    function () {
-
-
-        const file =
-            this.files[0];
-
-
-        if (!file) {
-
-            previewBox.style.display =
-                "none";
-
-            return;
-
-        }
-
-
-
-        /* File type */
-
-        const allowedTypes = [
-
-            "image/jpeg",
-
-            "image/png"
-
-        ];
-
-
-        if (
-            !allowedTypes.includes(
-                file.type
-            )
-        ) {
-
-
-            alert(
-                "Please select a JPG, JPEG or PNG image."
-            );
-
-
-            this.value = "";
-
-
-            previewBox.style.display =
-                "none";
-
-
-            return;
-
-        }
-
-
-
-        /* File size */
-
-        if (
-            file.size >
-            10 * 1024 * 1024
-        ) {
-
-
-            alert(
-                "Image size must be less than 10 MB."
-            );
-
-
-            this.value = "";
-
-
-            previewBox.style.display =
-                "none";
-
-
-            return;
-
-        }
-
-
-
-        /* Preview */
-
-        const reader =
-            new FileReader();
-
-
-        reader.onload =
-            function (event) {
-
-
-                previewImage.src =
-                    event.target.result;
-
-
-                previewBox.style.display =
-                    "block";
-
-            };
-
-
-        reader.readAsDataURL(
-            file
-        );
-
+const xrayFile = document.getElementById("xrayFile");
+const previewBox = document.getElementById("previewBox");
+const previewImage = document.getElementById("previewImage");
+const xrayForm = document.getElementById("xrayForm");
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+/* IMAGE PREVIEW */
+xrayFile.addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) {
+        previewBox.style.display = "none";
+        return;
     }
-);
 
-
-
-/* =====================================================
-    FORM SUBMIT
-===================================================== */
-
-xrayForm.addEventListener(
-    "submit",
-    function (event) {
-
-
-        /* Browser validation */
-
-        if (
-            !xrayFile.files.length
-        ) {
-
-
-            event.preventDefault();
-
-
-            alert(
-                "Please upload an X-ray image."
-            );
-
-
-            return;
-
-        }
-
-
-
-        const selectedType =
-            document.querySelector(
-                'input[name="xrayType"]:checked'
-            );
-
-
-        if (!selectedType) {
-
-
-            event.preventDefault();
-
-
-            alert(
-                "Please select an X-ray type."
-            );
-
-
-            return;
-
-        }
-
-
-
-        /* Loading */
-
-        analyzeBtn.disabled =
-            true;
-
-
-        analyzeBtn.innerHTML =
-            "⏳ AI Analyzing X-Ray...";
-
-
+    const allowedTypes = ["image/jpeg", "image/png"];
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, JPEG or PNG image.");
+        this.value = "";
+        previewBox.style.display = "none";
+        return;
     }
-);
 
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Image size must be less than 10 MB.");
+        this.value = "";
+        previewBox.style.display = "none";
+        return;
+    }
 
+    const reader = new FileReader();
+    reader.onload = function (event) {
+        previewImage.src = event.target.result;
+        previewBox.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+});
+
+/* FORM SUBMIT */
+xrayForm.addEventListener("submit", function (event) {
+    if (!xrayFile.files.length) {
+        event.preventDefault();
+        alert("Please upload an X-ray image.");
+        return;
+    }
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.innerHTML = "⏳ AI Analyzing X-Ray...";
+});
 </script>
 
-
 </body>
-
 </html>

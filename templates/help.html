@@ -3,39 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Help & Support | MedVision AI</title>
+    <title>Help & Support | Analysis of X-Ray Images to Classify Pneumonia in Children</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo"><span>✚</span> MedVision AI</div>
-        <div class="nav-links">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
-            <a href="{{ url_for('history') }}">History</a>
-            <a href="{{ url_for('about') }}">About</a>
-            <a href="{{ url_for('help_page') }}" class="active">Help</a>
+        <div class="nav-inner">
+            <a href="{{ url_for('home') }}" class="logo" style="font-size: 0.9rem; line-height: 1.2; max-width: 240px;">
+                <span>✚</span>
+                Analysis of X-Ray Images to Classify Pneumonia in Children
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('help_page') }}" class="active">Help</a>
 
-            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
-            {% if session.get('user') == 'admin' %}
-                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">📊 Admin Panel</a>
-            {% endif %}
+                <!-- TOP-DOWN ACCOUNT MENU -->
+                <div class="account-dropdown" style="position: relative; display: inline-block;">
+                    <button type="button"
+                            onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block') ? 'none' : 'block';"
+                            style="background: #0066cc; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                        🔐 Login ▾
+                    </button>
 
-            {% if session.get('user') %}
-                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
-                    Logout ({{ session['user'] }})
-                </a>
-            {% else %}
-                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
-                    Login
-                </a>
-            {% endif %}
+                    <div style="display: none; position: absolute; right: 0; top: 115%; background: #ffffff; min-width: 210px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; z-index: 999; overflow: hidden;">
+                        <a href="{{ url_for('login') }}"
+                           style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🔐 Login
+                        </a>
+
+                        <a href="{{ url_for('change_password') }}"
+                           style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🔑 Change Password
+                        </a>
+
+                        <!-- Admin Dashboard: Sirf 'admin' logged-in hone par dropdown ke andar dikhega -->
+                        {% if session.get('user') == 'admin' %}
+                            <a href="{{ url_for('admin_dashboard') }}"
+                               style="display: block; padding: 10px 14px; color: #d97706; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                                📊 Admin Dashboard
+                            </a>
+                        {% endif %}
+
+                        <a href="{{ url_for('logout') }}"
+                           style="display: block; padding: 10px 14px; color: #dc2626; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🚪 Logout
+                        </a>
+
+                        <a href="{{ url_for('home') }}"
+                           style="display: block; padding: 10px 14px; color: #0066cc; font-weight: 600; text-decoration: none; font-size: 0.92rem;">
+                            🏠 Home
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
     <main style="padding: 40px; max-width: 800px; margin: auto;">
         <h1>Help & Support Center</h1>
-        <p style="color: #666; margin-bottom: 30px;">Find answers to common questions about using MedVision AI.</p>
+        <p style="color: #666; margin-bottom: 30px;">Find answers to common questions about using Analysis of X-Ray Images to Classify Pneumonia in Children.</p>
 
         <h3>1. How to upload an X-ray?</h3>
         <p>Go to the <b>X-Ray Analysis</b> page, select the type of scan (Pneumonia, TB, or Bone), upload a clear JPG/PNG image, and click Analyze.</p>

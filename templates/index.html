@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MedVision AI | X-Ray Disease Detection</title>
+    <title>Analysis of X-Ray Images to Classify Pneumonia in Children</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -21,9 +21,9 @@
 
     <div class="nav-inner">
 
-        <a href="{{ url_for('home') }}" class="logo">
+        <a href="{{ url_for('home') }}" class="logo" style="font-size: 0.92rem; line-height: 1.2; max-width: 260px;">
             <span>✚</span>
-            MedVision AI
+            Analysis of X-Ray Images to Classify Pneumonia in Children
         </a>
 
         <div class="nav-links">
@@ -48,22 +48,48 @@
                 Help
             </a>
 
-            <!-- 🔐 Admin Panel Link (Visible only to 'admin') -->
-            {% if session.get('user') == 'admin' %}
-                <a href="{{ url_for('admin_dashboard') }}" style="color: #ff9900; font-weight: bold;">
-                    📊 Admin Panel
-                </a>
-            {% endif %}
+            <!-- TOP-DOWN ACCOUNT MENU -->
+            <div class="account-dropdown" style="position: relative; display: inline-block;">
+                <button type="button"
+                        onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block') ? 'none' : 'block';"
+                        style="background: #0066cc; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    🔐 Login ▾
+                </button>
 
-            {% if session.get('user') %}
-                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">
-                    Logout ({{ session['user'] }})
-                </a>
-            {% else %}
-                <a href="{{ url_for('login') }}" class="btn-login" style="background: #0066cc; color: white; padding: 6px 15px; border-radius: 4px;">
-                    Login
-                </a>
-            {% endif %}
+                <div style="display: none; position: absolute; right: 0; top: 115%; background: #ffffff; min-width: 210px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; z-index: 999; overflow: hidden;">
+                    <!-- 1. Login -->
+                    <a href="{{ url_for('login') }}"
+                       style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🔐 Login
+                    </a>
+
+                    <!-- 2. Change Password -->
+                    <a href="{{ url_for('change_password') }}"
+                       style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🔑 Change Password
+                    </a>
+
+                    <!-- Admin Dashboard: Sirf 'admin' logged-in hone par dropdown ke andar dikhega -->
+                    {% if session.get('user') == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}"
+                           style="display: block; padding: 10px 14px; color: #d97706; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            📊 Admin Dashboard
+                        </a>
+                    {% endif %}
+
+                    <!-- 3. Logout -->
+                    <a href="{{ url_for('logout') }}"
+                       style="display: block; padding: 10px 14px; color: #dc2626; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                        🚪 Logout
+                    </a>
+
+                    <!-- 4. Home -->
+                    <a href="{{ url_for('home') }}"
+                       style="display: block; padding: 10px 14px; color: #0066cc; font-weight: 600; text-decoration: none; font-size: 0.92rem;">
+                        🏠 Home
+                    </a>
+                </div>
+            </div>
 
         </div>
 
@@ -81,18 +107,18 @@
     <div class="hero-content">
 
         <div class="badge">
-            🩻 AI-Powered X-Ray Analysis
+            🩻 Pediatric Chest X-Ray AI Analysis
         </div>
 
         <h1>
-            Intelligent X-Ray
-            <span>Disease Detection</span>
+            Analysis of X-Ray Images to
+            <span>Classify Pneumonia in Children</span>
         </h1>
 
         <p class="hero-description">
-            Upload a human X-ray image and let our AI-powered
-            system analyze it for patterns associated with
-            common abnormalities.
+            Upload a pediatric chest X-ray image and let our AI-powered
+            deep learning system analyze lung opacities and patterns
+            associated with childhood pneumonia.
         </p>
 
         <div class="hero-buttons">
@@ -118,35 +144,100 @@
     </div>
 
 
-    <!-- X-RAY CARD -->
+    <!-- CHEST X-RAY DISPLAY CARD (100% FRONTEND) -->
 
-    <div class="hero-xray-card">
+    <div class="hero-xray-card" style="padding: 16px; background: #ffffff; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.08);">
 
-        <div class="xray-image-wrapper">
+        <div class="xray-image-wrapper" style="border-radius: 12px; overflow: hidden; background: #040812; position: relative; height: 340px; display: flex; align-items: center; justify-content: center;">
 
-            <img
-                src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Chest_Xray_PA_3-8-2010.png"
-                alt="Chest X-Ray"
-                class="hero-xray-image">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" style="width: 100%; height: 100%; display: block;">
+                <defs>
+                    <radialGradient id="xrayBg" cx="50%" cy="48%" r="60%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#030712"/>
+                    </radialGradient>
+                    <radialGradient id="lungGlow" cx="50%" cy="50%" r="52%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+                        <stop offset="70%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+                        <stop offset="100%" stop-color="#020617" stop-opacity="0.95"/>
+                    </radialGradient>
+                </defs>
 
-            <div class="scan-line"></div>
+                <!-- Dark Radiograph Background -->
+                <rect width="420" height="350" fill="url(#xrayBg)"/>
 
-            <div class="scan-label">
-                AI SCAN
-            </div>
+                <!-- Radiograph Grid Lines -->
+                <g stroke="#38bdf8" stroke-width="0.5" opacity="0.12">
+                    <line x1="0" y1="70" x2="420" y2="70"/>
+                    <line x1="0" y1="140" x2="420" y2="140"/>
+                    <line x1="0" y1="210" x2="420" y2="210"/>
+                    <line x1="0" y1="280" x2="420" y2="280"/>
+                    <line x1="105" y1="0" x2="105" y2="350"/>
+                    <line x1="210" y1="0" x2="210" y2="350"/>
+                    <line x1="315" y1="0" x2="315" y2="350"/>
+                </g>
+
+                <!-- Top Clinical Labels -->
+                <text x="20" y="28" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">AP PEDIATRIC CHEST</text>
+                <text x="382" y="30" fill="#e2e8f0" font-family="monospace" font-size="16" font-weight="bold">R</text>
+
+                <!-- Spine / Vertebrae -->
+                <rect x="201" y="25" width="18" height="295" rx="8" fill="#cbd5e1" opacity="0.5"/>
+                <g fill="#f8fafc" opacity="0.35">
+                    <rect x="203" y="42" width="14" height="10" rx="2"/>
+                    <rect x="203" y="60" width="14" height="10" rx="2"/>
+                    <rect x="203" y="78" width="14" height="10" rx="2"/>
+                    <rect x="203" y="96" width="14" height="10" rx="2"/>
+                    <rect x="203" y="114" width="14" height="10" rx="2"/>
+                    <rect x="203" y="132" width="14" height="10" rx="2"/>
+                    <rect x="203" y="150" width="14" height="10" rx="2"/>
+                    <rect x="203" y="168" width="14" height="10" rx="2"/>
+                    <rect x="203" y="186" width="14" height="10" rx="2"/>
+                    <rect x="203" y="204" width="14" height="10" rx="2"/>
+                    <rect x="203" y="222" width="14" height="10" rx="2"/>
+                </g>
+
+                <!-- Left & Right Lung Fields -->
+                <path d="M194,72 C125,72 84,132 80,245 C78,274 120,282 194,266 Z" fill="url(#lungGlow)" stroke="#94a3b8" stroke-width="2" opacity="0.9"/>
+                <path d="M226,72 C295,72 336,132 340,245 C342,274 300,282 226,266 Z" fill="url(#lungGlow)" stroke="#94a3b8" stroke-width="2" opacity="0.9"/>
+
+                <!-- Clavicles (Collarbones) -->
+                <path d="M115,64 Q160,80 198,74 M305,64 Q260,80 222,74" stroke="#f1f5f9" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/>
+
+                <!-- Rib Cage Arches -->
+                <g stroke="#e2e8f0" stroke-width="6.5" fill="none" opacity="0.4" stroke-linecap="round">
+                    <path d="M194,92 Q135,88 104,122"/>
+                    <path d="M226,92 Q285,88 316,122"/>
+                    <path d="M194,124 Q128,120 94,160"/>
+                    <path d="M226,124 Q292,120 326,160"/>
+                    <path d="M194,158 Q122,155 88,198"/>
+                    <path d="M226,158 Q298,155 332,198"/>
+                    <path d="M194,192 Q124,192 86,236"/>
+                    <path d="M226,192 Q296,192 334,236"/>
+                    <path d="M194,226 Q135,228 98,264"/>
+                    <path d="M226,226 Q285,228 322,264"/>
+                </g>
+
+                <!-- Cardiac Silhouette -->
+                <ellipse cx="228" cy="212" rx="35" ry="48" fill="#e2e8f0" opacity="0.34"/>
+
+                <!-- Bottom Technical Metadata -->
+                <text x="20" y="334" fill="#94a3b8" font-family="monospace" font-size="11">MOBILENETV2 CNN | 224x224 INPUT</text>
+                <text x="315" y="334" fill="#22c55e" font-family="monospace" font-size="11" font-weight="bold">● READY</text>
+            </svg>
 
         </div>
 
-        <div class="scanner-info">
+        <div class="scanner-info" style="margin-top: 14px;">
 
             <div>
-                <strong>AI X-Ray Scanner</strong>
-                <span>Chest X-Ray Analysis</span>
+                <strong>Pediatric Chest X-Ray</strong>
+                <span>Anterior-Posterior (AP) Radiograph</span>
             </div>
 
             <div class="system-status">
                 <span></span>
-                System Ready
+                Model Ready
             </div>
 
         </div>
@@ -170,7 +261,7 @@
 
         <div>
             <strong>AI Analysis</strong>
-            <p>Deep learning based image analysis</p>
+            <p>Deep learning based pediatric X-ray analysis</p>
         </div>
 
     </div>
@@ -198,7 +289,7 @@
 
         <div>
             <strong>Research Prototype</strong>
-            <p>Designed for educational purposes</p>
+            <p>Designed for clinical research & education</p>
         </div>
 
     </div>
@@ -207,22 +298,22 @@
 
 
 <!-- =====================================================
-     DISEASE MODELS
+     PEDIATRIC PNEUMONIA CAPABILITIES
 ===================================================== -->
 
 <section class="diseases">
 
     <div class="section-title">
 
-        <span>OUR AI MODELS</span>
+        <span>PEDIATRIC PNEUMONIA AI SYSTEM</span>
 
         <h2>
-            What can MedVision AI analyze?
+            What can our system analyze?
         </h2>
 
         <p>
-            Select an X-ray type and upload an image
-            for AI-assisted analysis.
+            Upload a child's anterior-posterior chest X-ray image for rapid,
+            AI-assisted pneumonia screening and clinical decision support.
         </p>
 
     </div>
@@ -230,25 +321,25 @@
 
     <div class="disease-container">
 
-        <!-- Pneumonia -->
+        <!-- Card 1: Pediatric Pneumonia Detection -->
 
         <div class="disease-card">
 
             <div class="disease-icon">
-                🫁
+                🩺
             </div>
 
             <h3>
-                Pneumonia
+                Pediatric Pneumonia Detection
             </h3>
 
             <p>
-                Chest X-ray analysis for patterns that
-                may be associated with pneumonia.
+                Detects pulmonary opacities, infiltrates, and lung consolidation
+                patterns commonly linked to pneumonia in children.
             </p>
 
             <span class="tag">
-                Chest X-Ray
+                Pediatric Chest X-Ray
             </span>
 
             <a href="{{ url_for('upload') }}"
@@ -259,25 +350,25 @@
         </div>
 
 
-        <!-- TB -->
+        <!-- Card 2: Normal vs Pneumonia Classification -->
 
         <div class="disease-card">
 
             <div class="disease-icon">
-                🫁
+                📊
             </div>
 
             <h3>
-                Tuberculosis
+                Normal vs. Pneumonia Screening
             </h3>
 
             <p>
-                AI-based screening of chest X-rays for
-                tuberculosis-related patterns.
+                Fine-tuned MobileNetV2 deep learning model classifies pediatric
+                chest radiographs with 93.43% accuracy and confidence scoring.
             </p>
 
             <span class="tag">
-                Chest X-Ray
+                CNN Classification
             </span>
 
             <a href="{{ url_for('upload') }}"
@@ -288,25 +379,25 @@
         </div>
 
 
-        <!-- Bone -->
+        <!-- Card 3: AI Radiological Insights -->
 
         <div class="disease-card">
 
             <div class="disease-icon">
-                🦴
+                📋
             </div>
 
             <h3>
-                Bone Abnormality
+                AI Radiological Assessment
             </h3>
 
             <p>
-                Analysis of musculoskeletal X-rays for
-                potentially abnormal findings.
+                Generates clear bilingual (English &amp; Hindi) visual observations
+                and next-step guidance to assist pediatricians and doctors.
             </p>
 
             <span class="tag">
-                Bone X-Ray
+                Clinical Support
             </span>
 
             <a href="{{ url_for('upload') }}"
@@ -332,7 +423,7 @@
         <span>SIMPLE PROCESS</span>
 
         <h2>
-            How MedVision AI works
+            How Analysis of X-Ray Images to Classify Pneumonia in Children works
         </h2>
 
     </div>
@@ -355,7 +446,7 @@
             </h3>
 
             <p>
-                Select a clear X-ray image from your
+                Select a clear pediatric X-ray image from your
                 computer.
             </p>
 
@@ -377,7 +468,7 @@
             </h3>
 
             <p>
-                The trained AI model processes the
+                The trained MobileNetV2 CNN model processes the
                 uploaded X-ray.
             </p>
 
@@ -469,7 +560,7 @@
                 </div>
 
                 <div class="doctor-detail">
-                    🫁 Pneumonia & Chest Diseases
+                    🩺 Pneumonia &amp; Chest Diseases
                 </div>
 
                 <div class="doctor-actions">
@@ -516,7 +607,7 @@
                 </h3>
 
                 <p class="doctor-speciality">
-                    Respiratory & Sleep Medicine
+                    Respiratory &amp; Sleep Medicine
                 </p>
 
                 <div class="doctor-detail">
@@ -529,7 +620,7 @@
                 </div>
 
                 <div class="doctor-detail">
-                    🫁 Pulmonary Critical Care
+                    🩺 Pulmonary Critical Care
                 </div>
 
                 <div class="doctor-actions">
@@ -578,7 +669,7 @@
                 </h3>
 
                 <p class="doctor-speciality">
-                    Pulmonology & Sleep Medicine
+                    Pulmonology &amp; Sleep Medicine
                 </p>
 
                 <div class="doctor-detail">
@@ -591,7 +682,7 @@
                 </div>
 
                 <div class="doctor-detail">
-                    🫁 Pulmonary & Critical Care
+                    🩺 Pulmonary &amp; Critical Care
                 </div>
 
                 <div class="doctor-actions">
@@ -666,11 +757,11 @@
         </span>
 
         <h2>
-            Ready to Analyze an X-Ray?
+            Ready to Analyze a Pediatric X-Ray?
         </h2>
 
         <p>
-            Upload an X-ray image and let MedVision AI
+            Upload a chest X-ray image and let Analysis of X-Ray Images to Classify Pneumonia in Children
             generate an AI-assisted prediction.
         </p>
 
@@ -697,11 +788,11 @@
 
             <div class="logo">
                 <span>✚</span>
-                MedVision AI
+                Analysis of X-Ray Images to Classify Pneumonia in Children
             </div>
 
             <p>
-                AI-Based Human X-Ray Analysis
+                AI-Based Pediatric X-Ray Analysis
                 Research Prototype
             </p>
 
@@ -733,7 +824,7 @@
 
     <div class="footer-disclaimer">
 
-        ⚠️ MedVision AI is an educational and research
+        ⚠️ Analysis of X-Ray Images to Classify Pneumonia in Children is an educational and research
         prototype. AI predictions should not be considered
         a medical diagnosis. Always consult a qualified
         healthcare professional.
@@ -743,7 +834,7 @@
 
     <div class="copyright">
 
-        © 2026 MedVision AI. All Rights Reserved.
+        © 2026 Analysis of X-Ray Images to Classify Pneumonia in Children. All Rights Reserved.
 
         <br>
 

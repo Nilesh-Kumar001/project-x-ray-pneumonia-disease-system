@@ -1,63 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Login Logs</title>
+    <title>Dashboard | Analysis of X-Ray Images to Classify Pneumonia in Children</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .dash-header h1 {
+            margin: 4px 0;
+            font-size: 1.9rem;
+            color: #0f172a;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .dash-stat-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #0066cc;
+        }
+        .dash-stat-card.danger { border-left-color: #dc2626; }
+        .dash-stat-card.success { border-left-color: #16a34a; }
+        .dash-stat-card.warning { border-left-color: #f59e0b; }
+        .dash-stat-card.purple { border-left-color: #7c3aed; }
+        .dash-stat-card span {
+            font-size: 0.9rem;
+            color: #64748b;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .dash-stat-card strong {
+            font-size: 1.8rem;
+            color: #0f172a;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 850px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        .chart-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+        .chart-card h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+    </style>
 </head>
+
 <body>
+
+    <!-- ================= NAVBAR ================= -->
     <nav class="navbar">
-        <div class="logo"><span>✚</span> MedVision AI - Admin</div>
-        <div class="nav-links">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
-            <a href="{{ url_for('history') }}">History</a>
-            <a href="{{ url_for('admin_dashboard') }}" class="active" style="color: #ff9900; font-weight: bold;">📊 Admin Panel</a>
-            <a href="{{ url_for('logout') }}" style="color: #ff4d4d; font-weight: bold;">Logout ({{ session.get('user', 'admin') }})</a>
+        <div class="nav-inner">
+            <a href="{{ url_for('home') }}" class="logo" style="font-size: 0.9rem; line-height: 1.2; max-width: 240px;">
+                <span>✚</span>
+                Analysis of X-Ray Images to Classify Pneumonia in Children
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('upload') }}">X-Ray Analysis</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('help_page') }}">Help</a>
+
+                <!-- TOP-DOWN ACCOUNT MENU -->
+                <div class="account-dropdown" style="position: relative; display: inline-block;">
+                    <button type="button"
+                            onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block') ? 'none' : 'block';"
+                            style="background: #0066cc; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                        🔐 Login ▾
+                    </button>
+
+                    <div style="display: none; position: absolute; right: 0; top: 115%; background: #ffffff; min-width: 210px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; z-index: 999; overflow: hidden;">
+                        <a href="{{ url_for('login') }}"
+                           style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🔐 Login
+                        </a>
+
+                        <a href="{{ url_for('change_password') }}"
+                           style="display: block; padding: 10px 14px; color: #0f172a; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🔑 Change Password
+                        </a>
+
+                        <!-- Admin Dashboard: Sirf 'admin' logged-in hone par dropdown ke andar dikhega -->
+                        {% if session.get('user') == 'admin' %}
+                            <a href="{{ url_for('admin_dashboard') }}"
+                               style="display: block; padding: 10px 14px; color: #d97706; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                                📊 Admin Dashboard
+                            </a>
+                        {% endif %}
+
+                        <a href="{{ url_for('logout') }}"
+                           style="display: block; padding: 10px 14px; color: #dc2626; font-weight: 600; text-decoration: none; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem;">
+                            🚪 Logout
+                        </a>
+
+                        <a href="{{ url_for('home') }}"
+                           style="display: block; padding: 10px 14px; color: #0066cc; font-weight: 600; text-decoration: none; font-size: 0.92rem;">
+                            🏠 Home
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <main style="padding: 40px; max-width: 1000px; margin: auto;">
-        <h2>🔐 Admin Dashboard - User Login History</h2>
-        <p style="color: #666; margin-bottom: 20px;">Here you can track all user login and logout activities.</p>
+    <!-- ================= DASHBOARD CONTENT ================= -->
+    <main class="dashboard-container">
 
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Username</th>
-                        <th>Login Time</th>
-                        <th>Logout Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if logs %}
-                        {% for log in logs %}
-                        <tr>
-                            <td>{{ log.id }}</td>
-                            <td><strong>{{ log.username }}</strong></td>
-                            <td>{{ log.login_time }}</td>
-                            <td>{{ log.logout_time if log.logout_time else 'Still Active' }}</td>
-                            <td>
-                                {% if log.status == 'Active' %}
-                                    <span class="status-badge success">Active</span>
-                                {% else %}
-                                    <span class="status-badge warning">Logged Out</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    {% else %}
-                        <tr>
-                            <td colspan="5" style="text-align: center; padding: 20px;">No login logs found.</td>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
+        <div class="dash-header">
+            <div>
+                <span style="color: #0066cc; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;">ANALYTICS &amp; MONITORING</span>
+                <h1>Pediatric Pneumonia Dashboard</h1>
+                <p style="color: #64748b; margin: 0;">Real-time overview of X-ray screenings, model predictions, and user activity.</p>
+            </div>
+            <a href="{{ url_for('upload') }}" class="btn-primary">+ New X-Ray Scan</a>
         </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="dash-stat-card">
+                <span>📊 Total Scans</span>
+                <strong>{{ pneumonia_cases + normal_cases }}</strong>
+            </div>
+            <div class="dash-stat-card danger">
+                <span>⚠️ Pneumonia Cases</span>
+                <strong>{{ pneumonia_cases }}</strong>
+            </div>
+            <div class="dash-stat-card success">
+                <span>✅ Normal Cases</span>
+                <strong>{{ normal_cases }}</strong>
+            </div>
+            <div class="dash-stat-card warning">
+                <span>📅 Today's Scans</span>
+                <strong>{{ today_patients }}</strong>
+            </div>
+            <div class="dash-stat-card purple">
+                <span>🗓️ Monthly Scans</span>
+                <strong>{{ monthly_patients }}</strong>
+            </div>
+            <div class="dash-stat-card">
+                <span>👨‍⚕️ Active Users</span>
+                <strong>{{ active_doctors }}</strong>
+            </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>📈 Last 7 Days Screening Activity</h3>
+                <canvas id="dailyChart" height="120"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>🩺 Diagnosis Distribution</h3>
+                <canvas id="distributionChart" height="220"></canvas>
+            </div>
+        </div>
+
+        <!-- MONTHLY TREND CHART -->
+        <div class="chart-card">
+            <h3>🗓️ Monthly Patient Screening Trend (Last 6 Months)</h3>
+            <canvas id="monthlyChart" height="80"></canvas>
+        </div>
+
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p>⚠️ Analysis of X-Ray Images to Classify Pneumonia in Children is an educational and research prototype.</p>
+        <p class="copyright">© 2026 Analysis of X-Ray Images to Classify Pneumonia in Children. All Rights Reserved.</p>
+        <p class="copyright">
+            Developed by <strong>Nilesh Kumar</strong>, <strong>Ujjwal Yadav</strong>, <strong>Shiwanshu Rathore</strong> &amp; <strong>Utkarsh Rathore</strong>
+        </p>
+    </footer>
+
+    <!-- CHART DATA HOLDER -->
+    <div id="chartData"
+         data-daily-labels='{{ daily_labels | tojson }}'
+         data-daily-counts='{{ daily_counts | tojson }}'
+         data-monthly-labels='{{ monthly_labels | tojson }}'
+         data-monthly-counts='{{ monthly_counts | tojson }}'
+         data-pneumonia='{{ pneumonia_cases | default(0) }}'
+         data-normal='{{ normal_cases | default(0) }}'
+         style="display: none;">
+    </div>
+
+    <!-- CHART.JS SCRIPTS -->
+    <script>
+        const chartEl = document.getElementById('chartData');
+        const dailyLabels = JSON.parse(chartEl.dataset.dailyLabels || '[]');
+        const dailyCounts = JSON.parse(chartEl.dataset.dailyCounts || '[]');
+        const monthlyLabels = JSON.parse(chartEl.dataset.monthlyLabels || '[]');
+        const monthlyCounts = JSON.parse(chartEl.dataset.monthlyCounts || '[]');
+        const pneumoniaCount = Number(chartEl.dataset.pneumonia || 0);
+        const normalCount = Number(chartEl.dataset.normal || 0);
+
+        new Chart(document.getElementById('dailyChart'), {
+            type: 'bar',
+            data: {
+                labels: dailyLabels,
+                datasets: [{
+                    label: 'Scans per Day',
+                    data: dailyCounts,
+                    backgroundColor: '#0066cc',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+
+        new Chart(document.getElementById('distributionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Pneumonia', 'Normal'],
+                datasets: [{
+                    data: [pneumoniaCount, normalCount],
+                    backgroundColor: ['#dc2626', '#16a34a'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        new Chart(document.getElementById('monthlyChart'), {
+            type: 'line',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Monthly Scans',
+                    data: monthlyCounts,
+                    borderColor: '#7c3aed',
+                    backgroundColor: 'rgba(124, 58, 237, 0.12)',
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+    </script>
+
 </body>
 </html>
